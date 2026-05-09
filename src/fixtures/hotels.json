@@ -1,0 +1,80 @@
+[
+  {
+    "model": "hotels.hotel",
+    "pk": 1,
+    "fields": {
+      "name": "Giza Luxury Resort",
+      "city": "Cairo",
+      "address": "Pyramids Road, Giza, Cairo, Egypt",
+      "description": "Rise above the ancient world at the Pyramids Luxury Resort. Featuring floor-to-ceiling windows with unobstructed views of the Great Pyramids, this property blends contemporary Egyptian opulence with timeless heritage.",
+      "stars": 5,
+      "image_url": "https://findapropertyegypt.com/wp-content/uploads/2026/01/giza-luxury-hotels.jpg",
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "hotels.hotel",
+    "pk": 2,
+    "fields": {
+      "name": "Nile Palace Hotel",
+      "city": "Luxor",
+      "address": "Corniche El Nile, Luxor, Egypt",
+      "description": "Perched along the luminous Nile, the Nile Palace Hotel is a sanctuary of calm and grandeur. Karnak Temple views from every suite, private felucca rides at sunset, and authentic Nubian cuisine.",
+      "stars": 5,
+      "image_url": "https://images.trvl-media.com/lodging/1000000/890000/885400/885383/aca7f752.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill",
+      "created_at": "2026-01-01T00:00:01Z"
+    }
+  },
+  {
+    "model": "hotels.hotel",
+    "pk": 3,
+    "fields": {
+      "name": "Red Sea Reef Resort",
+      "city": "Sharm El Sheikh",
+      "address": "Naama Bay, Sharm El Sheikh, South Sinai, Egypt",
+      "description": "Nestled between the Sinai mountains and the Red Sea's pristine waters, this all-inclusive resort offers private coral reef access, world-class diving, and overwater bungalows.",
+      "stars": 5,
+      "image_url": "https://cache.marriott.com/content/dam/marriott-digital/xr/emea/hws/e/ejhxr/en_us/photo/unlimited/assets/xr-ejhxr-arial-view-19656.jpg",
+      "created_at": "2026-01-01T00:00:02Z"
+    }
+  },
+  {
+    "model": "hotels.hotel",
+    "pk": 4,
+    "fields": {
+      "name": "Aswan Nubian Pearl",
+      "city": "Aswan",
+      "address": "Elephantine Island, Aswan, Egypt",
+      "description": "A boutique masterpiece on Elephantine Island, the Nubian Pearl celebrates ancient culture with hand-painted murals, locally crafted furniture, and breathtaking views of the Nile's First Cataract.",
+      "stars": 5,
+      "image_url": "https://www.tripsinegypt.com/wp-content/uploads/2014/11/Aswan-High-Dam-Trips-in-Egypt.jpg",
+      "created_at": "2026-01-01T00:00:03Z"
+    }
+  },
+  {
+    "model": "hotels.hotel",
+    "pk": 5,
+    "fields": {
+      "name": "Alexandria Seafront Palace",
+      "city": "Alexandria",
+      "address": "El Corniche, San Stefano, Alexandria, Egypt",
+      "description": "A neoclassical masterpiece on the Mediterranean Corniche, this palace-turned-hotel preserves the golden age of Alexandria with gilded halls, European-Egyptian fusion cuisine, and private sea cabanas.",
+      "stars": 4,
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/San_Stefano_Grand_Plaza%2C_Alexandria%2C_Egypt.jpg/1280px-San_Stefano_Grand_Plaza%2C_Alexandria%2C_Egypt.jpg",
+      "created_at": "2026-01-01T00:00:04Z"
+    }
+  },
+  {
+    "model": "hotels.hotel",
+    "pk": 6,
+    "fields": {
+      "name": "Desert Star Camp & Villas",
+      "city": "Cairo",
+      "address": "Western Desert, Giza Plateau, Cairo, Egypt",
+      "description": "Beyond the city lights, this ultra-luxury desert camp offers private tented villas with plunge pools, night-sky observatories, chef-prepared Bedouin feasts, and sunrise camel rides to the Giza plateau.",
+      "stars": 5,
+      "image_url": "https://thousandstarsprivatecamp.topomanhotels.com/data/Images/OriginalPhoto/15369/1536990/1536990082/bidiya-thousand-stars-desert-camp-image-10.JPEG",
+      "created_at": "2026-01-01T00:00:05Z"
+    }
+  }
+]

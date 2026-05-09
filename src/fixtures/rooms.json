@@ -1,0 +1,134 @@
+[
+  {
+    "model": "rooms.room",
+    "pk": 1,
+    "fields": {
+      "hotel": 1,
+      "room_type": "suite",
+      "price_per_night": "420.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 2,
+    "fields": {
+      "hotel": 1,
+      "room_type": "double",
+      "price_per_night": "280.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 3,
+    "fields": {
+      "hotel": 2,
+      "room_type": "suite",
+      "price_per_night": "380.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 4,
+    "fields": {
+      "hotel": 2,
+      "room_type": "double",
+      "price_per_night": "240.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 5,
+    "fields": {
+      "hotel": 3,
+      "room_type": "suite",
+      "price_per_night": "510.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 6,
+    "fields": {
+      "hotel": 3,
+      "room_type": "family",
+      "price_per_night": "620.00",
+      "capacity": 4,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 7,
+    "fields": {
+      "hotel": 4,
+      "room_type": "double",
+      "price_per_night": "340.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 8,
+    "fields": {
+      "hotel": 4,
+      "room_type": "single",
+      "price_per_night": "210.00",
+      "capacity": 1,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 9,
+    "fields": {
+      "hotel": 5,
+      "room_type": "double",
+      "price_per_night": "290.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 10,
+    "fields": {
+      "hotel": 5,
+      "room_type": "family",
+      "price_per_night": "390.00",
+      "capacity": 4,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 11,
+    "fields": {
+      "hotel": 6,
+      "room_type": "suite",
+      "price_per_night": "650.00",
+      "capacity": 2,
+      "is_available": true
+    }
+  },
+  {
+    "model": "rooms.room",
+    "pk": 12,
+    "fields": {
+      "hotel": 6,
+      "room_type": "family",
+      "price_per_night": "850.00",
+      "capacity": 4,
+      "is_available": true
+    }
+  }
+]

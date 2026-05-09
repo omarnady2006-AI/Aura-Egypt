@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aura Egypt — Luxury Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-logo">AURA EGYPT</div>
+  <div class="nav-links">
+    <a href="#" onclick="show('home')"   id="nl-home"   class="active">Home</a>
+    <a href="#" onclick="show('hotels')" id="nl-hotels">Hotels</a>
+    <a href="#" onclick="show('offers')" id="nl-offers">Offers</a>
+    <div id="nav-auth-area">
+      <button class="nav-btn" onclick="show('login')">Sign In</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- HOME PAGE                                              -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Luxury Travel</div>
+      <h1 class="hero-title">Experience Egypt<br>Like <em>Never Before</em></h1>
+      <p class="hero-sub">Curated luxury escapes across Egypt's most iconic destinations. Handpicked hotels, exclusive offers, unforgettable experiences.</p>
+      <div class="hero-btns">
+        <button class="btn-gold"    onclick="show('hotels')">Explore Hotels</button>
+        <button class="btn-outline" onclick="show('offers')">Special Offers</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="num">24+</div><div class="label">Luxury Hotels</div></div>
+        <div class="stat-item"><div class="num">12</div><div class="label">Destinations</div></div>
+        <div class="stat-item"><div class="num">4.9★</div><div class="label">Average Rating</div></div>
+      </div>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-bar">
+      <div class="search-inner">
+        <div class="s-field">
+          <label>Destination</label>
+          <input type="text" id="s-dest" placeholder="Where in Egypt?" list="dest-list"/>
+          <datalist id="dest-list">
+            <option value="Cairo"/><option value="Luxor"/><option value="Sharm"/>
+            <option value="Aswan"/><option value="Alexandria"/>
+          </datalist>
+        </div>
+        <div class="s-field">
+          <label>Check-in</label>
+          <input type="date" id="s-date" min="2026-05-01"/>
+        </div>
+        <div class="s-field" style="max-width:120px">
+          <label>Guests</label>
+          <select id="s-guests">
+            <option>1 Guest</option>
+            <option selected>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4+ Guests</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destinations -->
+  <div class="section" style="padding-top:5rem">
+    <div class="section-tag">Explore Egypt</div>
+    <h2 class="section-title">Iconic Destinations</h2>
+    <p class="section-sub">From ancient wonders to crystalline shores — Egypt's luxury is unmatched.</p>
+    <div class="dest-grid">
+      <div class="dest-card" onclick="searchCity('Cairo')">
+        <img src="https://cdn-ilanhlf.nitrocdn.com/AzmJrPQohnwWLiYOIRijiymirQDdSgxs/assets/images/optimized/rev-5c3b744/theluxuryeditor.com/wp-content/uploads/2022/02/22449425.jpg" alt="Cairo" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <div class="dest-badge">3 Hotels</div>
+        <div class="dest-info"><h3>Cairo</h3><p>Gateway of Pharaohs</p></div>
+      </div>
+      <div class="dest-card" onclick="searchCity('Luxor')">
+        <img src="https://images.jazhotels.com/B9fdtnETLmDbqnBuI2FPiz0mNBg=/387x258/storage.googleapis.com%2Fjaz-prod%2Fcms%2FEgypt%2FLuxor%2FIberotel%2520Luxor%2F15102_Iberotel%2520Luxor_Iberotel_Luxor_15r.jpg" alt="Luxor" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <div class="dest-badge">2 Hotels</div>
+        <div class="dest-info"><h3>Luxor</h3><p>Temple of Time</p></div>
+      </div>
+      <div class="dest-card" onclick="searchCity('Sharm')">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/7a/0a/23/caption.jpg?w=1200&h=-1&s=1" alt="Sharm" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <div class="dest-badge">4 Hotels</div>
+        <div class="dest-info"><h3>Sharm El-Sheikh</h3><p>Jewel of the Red Sea</p></div>
+      </div>
+      <div class="dest-card" onclick="searchCity('Aswan')">
+        <img src="https://m.ahstatic.com/is/image/accorhotels/Aswan_xxxxxxxxxxxx_i130214:8by10?wid=412&hei=515&dpr=on,2.625&qlt=75&resMode=sharp2&op_usm=0.5,0.3,2,0&iccEmbed=true&icc=sRGB" alt="Aswan" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <div class="dest-badge">2 Hotels</div>
+        <div class="dest-info"><h3>Aswan</h3><p>Nubian Soul</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Aura -->
+  <div style="background:var(--bg2);max-width:100%;padding:5rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div>
+        <div class="section-tag">Why Aura</div>
+        <h2 class="section-title">Crafted for the Discerning Traveler</h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--text2);line-height:2;font-weight:300;margin-bottom:1.5rem">Every property in our collection is personally vetted for architecture, service, and soul. We don't just book rooms — we curate experiences.</p>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,169,110,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0">✦</div>
+            <div><div style="font-size:.9rem;margin-bottom:.2rem">Curated Collection</div><div style="font-size:.8rem;color:var(--text3)">Only the finest 5-star properties across Egypt</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,169,110,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0">◈</div>
+            <div><div style="font-size:.9rem;margin-bottom:.2rem">Exclusive Rates</div><div style="font-size:.8rem;color:var(--text3)">Members enjoy up to 40% off published rates</div></div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(201,169,110,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0">⬡</div>
+            <div><div style="font-size:.9rem;margin-bottom:.2rem">24/7 Concierge</div><div style="font-size:.8rem;color:var(--text3)">Personal assistance before, during, and after your stay</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=700" style="width:100%;height:400px;object-fit:cover;border-radius:20px;border:1px solid var(--border)" alt="luxury" loading="lazy"/>
+        <div style="position:absolute;bottom:-1.5rem;left:-1.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.2rem;backdrop-filter:blur(12px)">
+          <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);margin-bottom:.3rem">This Year</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold)">2,400+</div>
+          <div style="font-size:.75rem;color:var(--text2)">Happy Travelers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Hotels -->
+  <div class="section">
+    <div class="section-tag">Featured</div>
+    <h2 class="section-title">Handpicked Stays</h2>
+    <div id="home-hotels" class="hotels-grid"></div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-outline" onclick="show('hotels')">View All Hotels</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="padding:3rem 2rem;border-top:1px solid var(--border);max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="nav-logo" style="margin-bottom:.4rem">AURA EGYPT</div>
+      <div style="font-size:.75rem;color:var(--text3)">Luxury Travel, Redefined</div>
+    </div>
+    <div style="font-size:.75rem;color:var(--text3)">© 2026 Aura Egypt. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- HOTELS PAGE                                            -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-hotels" class="page">
+  <div class="page-header">
+    <div class="section-tag" style="justify-content:center">Our Collection</div>
+    <h1 style="font-size:2.8rem;font-weight:400;margin-bottom:.8rem">Luxury Hotels in Egypt</h1>
+    <p id="hotels-subtitle" style="color:var(--text2)">Explore our handpicked collection of premium properties</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-chip active" onclick="setFilter('all',this)">All Hotels</button>
+    <button class="filter-chip" onclick="setFilter('cairo',this)">Cairo</button>
+    <button class="filter-chip" onclick="setFilter('luxor',this)">Luxor</button>
+    <button class="filter-chip" onclick="setFilter('sharm',this)">Sharm</button>
+    <button class="filter-chip" onclick="setFilter('offers',this)">🔥 Offers Only</button>
+    <div class="filter-range" style="margin-left:auto">
+      <span>Max $</span>
+      <input type="number" id="max-price" value="1000" min="100" max="2000" step="50" onchange="applyPriceFilter()"/>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:2rem">
+    <div id="hotels-grid" class="hotels-grid"></div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- HOTEL DETAIL PAGE                                      -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-detail" class="page">
+  <div class="detail-hero">
+    <img id="d-img" src="" alt="hotel"/>
+    <div class="detail-hero-overlay"></div>
+    <div style="position:absolute;top:5rem;left:2rem;z-index:1">
+      <button onclick="show('hotels')" style="color:var(--text2);font-size:.8rem;padding:.5rem 1rem;border:1px solid var(--border);border-radius:50px;background:rgba(8,14,28,.5);backdrop-filter:blur(8px)">← Back to Hotels</button>
+    </div>
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-card">
+      <div id="d-badge-wrap"></div>
+      <h1 id="d-name" style="font-size:2rem;font-weight:400;margin-bottom:.5rem"></h1>
+      <div class="detail-meta">
+        <div class="detail-meta-item"><span>📍</span><span id="d-loc"></span></div>
+        <div class="detail-meta-item"><span class="star">★</span><span id="d-rating"></span></div>
+        <div class="detail-meta-item">
+          <span style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.2rem" id="d-price"></span>
+          <span style="font-size:.75rem;color:var(--text3)">&nbsp;/ night</span>
+        </div>
+      </div>
+      <p id="d-desc" style="color:var(--text2);line-height:1.9;margin-bottom:1rem"></p>
+      <div id="d-amenities"></div>
+    </div>
+
+    <!-- Booking Panel -->
+    <div class="booking-panel">
+      <div class="booking-panel-header">
+        <div class="bp-icon">🏨</div>
+        <div>
+          <h3>Complete Your Booking</h3>
+          <p>Select a room and choose your dates</p>
+        </div>
+      </div>
+
+      <div class="booking-section">
+        <div class="bs-label">Select Room</div>
+        <div id="room-cards-wrap" class="room-cards">
+          <div class="room-loading">Loading rooms…</div>
+        </div>
+        <input type="hidden" id="b-room" value=""/>
+      </div>
+
+      <div class="booking-section">
+        <div class="bs-label">Your Dates</div>
+        <div class="date-row">
+          <div class="date-field">
+            <label>Check-in</label>
+            <span class="di">📅</span>
+            <input type="date" id="b-checkin"/>
+          </div>
+          <div class="date-field">
+            <label>Check-out</label>
+            <span class="di">📅</span>
+            <input type="date" id="b-checkout"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-summary hidden" id="booking-summary">
+        <div class="bs-item"><div class="bsi-val" id="bs-nights">—</div><div class="bsi-lbl">Nights</div></div>
+        <div style="width:1px;height:32px;background:var(--border)"></div>
+        <div class="bs-item"><div class="bsi-val" id="bs-room-name">—</div><div class="bsi-lbl">Room type</div></div>
+        <div style="width:1px;height:32px;background:var(--border)"></div>
+        <div class="bs-item"><div class="bsi-val" id="bs-total">—</div><div class="bsi-lbl">Est. total</div></div>
+      </div>
+
+      <div class="bp-btn-wrap">
+        <button class="bp-btn" id="book-btn" onclick="confirmBooking()">
+          <span>✦</span> Confirm Reservation
+        </button>
+      </div>
+      <div class="bp-result" id="book-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- OFFERS PAGE                                            -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-offers" class="page">
+  <div class="page-header">
+    <div class="section-tag" style="justify-content:center">Limited Time</div>
+    <h1 style="font-size:2.8rem;font-weight:400;margin-bottom:.8rem">Exclusive Offers</h1>
+    <p style="color:var(--text2)">Unmatched luxury at extraordinary value</p>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto;padding:1rem 2rem 5rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-bottom:4rem">
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://findapropertyegypt.com/wp-content/uploads/2026/01/giza-luxury-hotels.jpg" alt="Pyramid suite" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-limited">Limited Time</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Summer of Pharaohs</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">Up to 40% off luxury pyramid-view suites. Includes daily spa access and private guided tours.</p>
+          <div class="offer-discount">40%<span> OFF</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="filterOffers()">Claim Offer</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600" alt="Red Sea" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-new">New</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Red Sea Escape</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">Complimentary snorkeling tour with every beachfront suite booking. Dive into paradise.</p>
+          <div class="offer-discount" style="color:#6ee7b7">Free<span> Tour</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="searchCity('Sharm')">View Hotels</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Honeymoon" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-exclusive">Exclusive</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Honeymoon Package</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">Romantic dinner + private Nile cruise + champagne welcome + couples spa. Pure magic.</p>
+          <div class="offer-discount">25%<span> OFF</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="show('hotels')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=600" alt="Nile" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-limited">Flash Deal</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Nile Valley Retreat</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">3 nights in Luxor with private temple tours at sunrise and sunset.</p>
+          <div class="offer-discount">30%<span> OFF</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="searchCity('Luxor')">Explore</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600" alt="Desert" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-exclusive">Members Only</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Desert Stargazing</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">Exclusive desert camp with private telescope, chef-prepared dinner under the stars.</p>
+          <div class="offer-discount">₊<span> Complimentary</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="show('login')">Join to Access</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600" alt="Pool villa" loading="lazy"/></div>
+        <div class="offer-body">
+          <span class="offer-tag tag-new">New Season</span>
+          <h3 style="font-size:1.4rem;font-weight:400;margin-bottom:.6rem">Pool Villa Summer</h3>
+          <p style="font-size:.85rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem">Private pool villas with 24/7 butler service. Early bird rates for June–August.</p>
+          <div class="offer-discount">35%<span> OFF</span></div>
+          <button class="btn-gold" style="width:100%;padding:.7rem;margin-top:1.2rem" onclick="show('hotels')">Reserve Now</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-tag">Hotels with Active Offers</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Discounted Properties</h2>
+    <div id="offer-hotels" class="hotels-grid"></div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- LOGIN / REGISTER PAGE                                  -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-login" class="page">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <p>AURA EGYPT</p>
+        <small>Member Portal</small>
+        <div id="login-prompt" style="display:none;margin-top:.8rem;padding:.5rem 1rem;background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.25);border-radius:8px;font-size:.75rem;color:var(--gold);letter-spacing:.04em">
+          Sign in to complete your reservation
+        </div>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login"  onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn"        id="tab-reg"    onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login">
+        <div class="form-field"><label>Username / Email</label><input type="text"     id="l-email" placeholder="your@email.com"/></div>
+        <div class="form-field"><label>Password</label>        <input type="password" id="l-pass"  placeholder="••••••••"/></div>
+        <button class="booking-btn" onclick="doLogin()">Sign In</button>
+        <div id="login-err" style="margin-top:.8rem;font-size:.8rem;color:#f87171;text-align:center"></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" style="display:none">
+        <div class="form-field"><label>Full Name</label> <input type="text"     id="r-name"  placeholder="Your full name"/></div>
+        <div class="form-field"><label>Email</label>     <input type="email"    id="r-email" placeholder="your@email.com"/></div>
+        <div class="form-field"><label>Password</label>  <input type="password" id="r-pass"  placeholder="Min. 8 characters"/></div>
+        <button class="booking-btn" onclick="doRegister()">Create Account</button>
+        <div id="reg-err" style="margin-top:.8rem;font-size:.8rem;color:#f87171;text-align:center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!-- PROFILE / MY BOOKINGS PAGE                             -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="page-profile" class="page">
+  <div class="profile-wrap">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-initials">?</div>
+      <div>
+        <div class="profile-name"  id="profile-name">—</div>
+        <div style="font-size:.85rem;color:var(--text2);margin:.3rem 0" id="profile-email">—</div>
+        <span class="profile-role">Customer</span>
+      </div>
+      <button onclick="logout()" style="margin-left:auto;padding:.5rem 1.2rem;border:1px solid var(--border);border-radius:50px;font-size:.75rem;color:var(--text3)">Logout</button>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <div class="section-tag">Your History</div>
+      <h2 style="font-size:1.6rem;font-weight:400">My Bookings</h2>
+    </div>
+
+    <div class="bookings-list" id="profile-bookings">
+      <div class="room-loading" style="justify-content:flex-start;padding:1rem 0">Loading…</div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-outline" onclick="show('hotels')">Book Another Stay</button>
+    </div>
+  </div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

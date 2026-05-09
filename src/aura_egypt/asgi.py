@@ -1,0 +1,9 @@
+"""
+ASGI config for Aura Egypt project.
+"""
+
+import os
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'aura_egypt.settings')
+application = get_asgi_application()
